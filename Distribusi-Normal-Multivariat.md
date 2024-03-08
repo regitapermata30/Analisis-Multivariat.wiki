@@ -98,10 +98,22 @@ chi_square = chi2.ppf(1 - alpha, df)
 
 # Menghitung mayor axis
 mayor_axis1 = mu + (np.sqrt(chi_square) * np.sqrt(eigenvalues[1]) * np.abs(eigenvectors[1]))
+print(mayor_axis1)
 mayor_axis2 = mu - (np.sqrt(chi_square) * np.sqrt(eigenvalues[1]) * np.abs(eigenvectors[1]))
+print(mayor_axis2)
+
 ```
 
 Dalam kode di atas, Anda menggunakan distribusi Chi-squared untuk menghitung nilai kritis untuk tingkat signifikansi tertentu. Kemudian, Anda menggunakan eigenvalues dan eigenvectors yang telah dihitung sebelumnya untuk menghitung mayor axis dari elips kontur.
+
+### Minor Axis
+```python
+minor_axis1= mu+(np.sqrt(chi_square)*np.sqrt(eigenvalues[0])*(eigenvectors[0]))
+print(minor_axis1)
+minor_axis2= mu-(np.sqrt(chi_square)*np.sqrt(eigenvalues[0])*(eigenvectors[0]))
+print(minor_axis2)
+```
+
 
 Hasil output:
 
@@ -138,3 +150,47 @@ plt.show()
 ```
 
 ![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/7ce6a2ef-67f2-4ce4-811f-375f21d70402)
+
+
+### 3D Kontour Bivariat Normal
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d import Axes3D
+
+# Definisikan vektor miu dan matriks varians-kovarians (contoh)
+miu = np.array([5, 10])  # titik pusat
+cov_matrix = np.array([[9, 16], [16, 64]])  # matriks varians-kovarians
+
+# Hitung nilai eigen dan vektor eigen dari matriks varians-kovarians
+eigenvalues, eigenvectors = np.linalg.eig(cov_matrix)
+
+# Buat data titik untuk plot
+x = np.linspace(-25, 35, 100)
+y = np.linspace(-25, 35, 100)
+X, Y = np.meshgrid(x, y)
+Z = np.zeros_like(X)
+
+# Hitung nilai Z (tinggi) untuk setiap titik X, Y
+for i in range(X.shape[0]):
+    for j in range(X.shape[1]):
+        point = np.array([X[i, j], Y[i, j]])
+        Z[i, j] = np.exp(-0.5 * np.dot((point - miu).T, np.dot(np.linalg.inv(cov_matrix), point - miu)))
+
+# Plot 3D
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+ax.plot_surface(X, Y, Z, cmap='viridis')
+
+# Atur label sumbu
+ax.set_xlabel('X1')
+ax.set_ylabel('X2')
+ax.set_zlabel('f(x1,x2)')
+
+# Tampilkan plot
+plt.show()
+
+```
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/03a7ac51-fae0-4b73-9d2b-15e421f05244)
+
