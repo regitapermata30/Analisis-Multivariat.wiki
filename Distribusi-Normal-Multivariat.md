@@ -32,5 +32,109 @@ Karena $\rho=0.7$ dan $\sigma_{12}=\rho\sqrt{\sigma_{11}\sigma_{22}}$, maka $\si
 
 
 ### Menggambar Kontour Ellips dari Nilai dan Vektor Eigen
+- Untuk Normal Bivariat, Kamu bisa mendapatkan ellipse dari persamaan berikut:
+
+$(x-\mu)'\Sigma^{-1}(x-\mu)=c^2$
+
+yang mana $(x1,x2)$ pasangan dengan probabilitas konstan
+
+- Ellips dipanggil sebagai contour dan semua bercenter pada $\mu$
+
+Definisi
+
+- {all $x$ such that $(x-\mu)'\Sigma^{-1}(x-\mu)=c^2$}
+-  $(x-\mu)'\Sigma^{-1}(x-\mu) ~ \chi^2$
+-  $(x-\mu)'\Sigma^{-1}(x-\mu)\leq c^2=\chi^2_{p}(\alpha)$
+
+Diketahui $x~N_2$
+
+$`\mathbf{\mu} = (5, 10) `$
+
+$\Sigma$=$`\begin{bmatrix}
+9 & 16 \\
+16 & 64 \\
+\end{bmatrix}
+`$ dan $\rho=0.667$
+dengan 95% probbailitas kontur.
+
+Tentu, berikut adalah kode yang Anda minta:
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Ellipse
+from scipy.stats import chi2
+
+### Mean vector
+mu = np.array([5, 10])
+
+### Covariance matrix
+covariance_matrix = np.array([[9, 16], [16, 64]])
+
+### Compute eigenvalues and eigenvectors
+eigenvalues, eigenvectors = np.linalg.eig(covariance_matrix)
+```
+
+Dengan kode di atas, Anda mengimpor NumPy untuk operasi numerik, Matplotlib untuk visualisasi data, dan SciPy untuk statistik. Kemudian, Anda mendefinisikan vektor mean `mu` dan matriks kovarians `covariance_matrix`. Terakhir, Anda menghitung eigenvalues dan eigenvectors dari matriks kovarians menggunakan fungsi `np.linalg.eig()`.
+
+Didapatkan nilai Eigen value dan Eigen vektor sebagai berikut
+
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/71e7664d-fae2-4f09-8581-5353196c372d)
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/4de55cbc-69b5-443e-b1eb-a8435f6be550)
+
+### Mayor Axis
+
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/b9626796-7b4b-453c-95bd-f4a956862982)
+
+Berikut adalah kode Python untuk menghitung mayor axis dari elips kontur:
+
+```python
+# Menentukan derajat kebebasan (degrees of freedom) dan tingkat signifikansi (alpha)
+df = 2  # Contoh: derajat kebebasan
+alpha = 0.05  # Contoh: tingkat signifikansi
+
+# Menghitung nilai kritis (critical value)
+chi_square = chi2.ppf(1 - alpha, df)
+
+# Menghitung mayor axis
+mayor_axis1 = mu + (np.sqrt(chi_square) * np.sqrt(eigenvalues[1]) * np.abs(eigenvectors[1]))
+mayor_axis2 = mu - (np.sqrt(chi_square) * np.sqrt(eigenvalues[1]) * np.abs(eigenvectors[1]))
+```
+
+Dalam kode di atas, Anda menggunakan distribusi Chi-squared untuk menghitung nilai kritis untuk tingkat signifikansi tertentu. Kemudian, Anda menggunakan eigenvalues dan eigenvectors yang telah dihitung sebelumnya untuk menghitung mayor axis dari elips kontur.
+
+Hasil output:
+
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/b1d6c776-9701-4d31-a737-c987b171e005)
 
 
+### Menggambar Kontour 95%
+
+```python
+# Buat plot dan tambahkan ellips kontur
+fig, ax = plt.subplots()
+ellipse = Ellipse(xy=mu, width=np.sqrt(chi_square * eigenvalues[1]) * 2,
+                  height=np.sqrt(chi_square * eigenvalues[0]) * 2,
+                  angle=np.rad2deg(np.arccos(eigenvectors[1, 0])), edgecolor='r', fc='None')
+ax.add_patch(ellipse)
+
+# Tambahkan titik-titik Mayor Axis 1 dan 2
+plt.plot([mu[0], mayor_axis1[0]], [mu[1], mayor_axis1[1]], 'bo-')
+plt.plot([mu[0], mayor_axis2[0]], [mu[1], mayor_axis2[1]], 'bo-')
+
+# Tambahkan titik-titik Minor Axis 1 dan 2
+plt.plot([mu[0], minor_axis1[0]], [mu[1], minor_axis1[1]], 'bo-')
+plt.plot([mu[0], minor_axis2[0]], [mu[1], minor_axis2[1]], 'bo-')
+
+
+# Atur batas sumbu
+plt.xlim(-15, 20 )
+plt.ylim(-20, 35)
+
+# Tampilkan plot
+plt.gca().set_aspect('equal', adjustable='box')
+plt.show()
+
+```
+
+![image](https://github.com/regitapermata30/Analisis-Multivariat/assets/46920825/7ce6a2ef-67f2-4ce4-811f-375f21d70402)
