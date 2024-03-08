@@ -1,1 +1,1 @@
-## Uji Normalitas
+## Asumsi Normalitas Univariat
