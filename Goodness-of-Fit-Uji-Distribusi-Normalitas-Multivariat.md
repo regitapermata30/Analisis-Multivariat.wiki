@@ -1,1 +1,5 @@
 ## Asumsi Normalitas Univariat
+
+Sebagian besar metode parametrik bergantung pada asumsi normalitas. Hasil yang diperoleh dari metode-metode ini lebih kuat dibandingkan dengan metode non-parametrik. Namun, untuk inferensi yang valid, asumsi yang mendasari penggunaan metode-metode ini harus terpenuhi.Dalam menilai normalitas baik secara univariat maupun multivariat, beberapa metode telah diusulkan. Dalam univariat, plot Q-Q, histogram, box plot, stem-and-leaf plot, atau dot plot adalah beberapa metode grafis yang dapat digunakan. Selain itu, sifat-sifat distribusi normal memberikan pendekatan alternatif untuk menilai normalitas. Uji Kolmogorov-Smirnov (K-S), uji Lilliefors yang dikoreksi K-S, uji Shapiro-Wilk, uji Anderson-Darling, uji Cramer-von Mises, uji kesimetrian D'Agostino, uji kurtosis Anscombe-Glynn, uji omnibus D'Agostino-Pearson, dan uji Jarque-Bera juga digunakan untuk menguji normalitas. Namun, uji Kolmogorov-Smirnov (K-S), uji Shapiro-Wilk, uji Anderson-Darling, dan uji Cramer-von Mises banyak digunakan dalam praktik dan diimplementasikan dalam banyak aplikasi statistik.
+
+
